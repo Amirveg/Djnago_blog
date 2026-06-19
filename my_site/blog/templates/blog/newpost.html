@@ -1,0 +1,23 @@
+{% extends 'blog/base.html' %}
+{% load static %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'users/users.css' %} ">
+{% endblock %}
+{% block content %}
+<form action="" method="post" class="container">
+    {% csrf_token %}
+    <h1>Добавить пост</h1>
+     <div>
+       {{ form.title }}
+       {% if form.title.errors %}
+       {{ form.title.errors }}:Имя
+       {% endif %}
+     </div>
+     {{ form.name }}
+     {{ form.name.errors }}
+    <div>
+    <button type="submit" class="button_input">Добавить</button>
+    </div>
+</form>
+{% endblock %}
+

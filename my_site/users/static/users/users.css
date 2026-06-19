@@ -1,0 +1,93 @@
+.container{
+    text-align: center;
+}
+
+
+.input_form{
+    height: 30px;
+    margin: 2%;
+    font-size: 25px;
+    box-sizing: border-box;
+    cursor: pointer;
+
+}
+
+.input_text{
+    margin-bottom: 30px;
+    width: 50%;
+    font-size: 30px;
+}
+
+.input_text::placeholder{
+    text-align: center;
+    margin-top: 50px;
+}
+
+
+.button_input{
+    background-color: #2bb3ed;
+    height: 40px;
+    width: 325px;
+    box-sizing: border-box;
+    font-size: 20px;
+    cursor: pointer;
+    opacity: 0.9;
+}
+
+
+.form_a{
+    margin-left: 5px;
+}
+
+
+.button_input:hover{
+  opacity: 1;
+}
+
+
+/* Ошибки */
+
+.errorlist{
+    font-size: 30px;
+    list-style-type: none;
+    color: red;
+
+}
+
+.error_p{
+    font-size: 30px;
+    color: red;
+}
+
+
+/* Настройки пользователя */
+
+
+.user_form {
+    border: 2px dashed rgb(15, 14, 11);
+    /* margin: 10%; */
+
+}
+
+
+
+.button_input_user{
+    background-color: #665858;
+    height: 30px;
+    width: 250px;
+    box-sizing: border-box;
+    font-size: 20px;
+    cursor: pointer;
+    opacity: 0.9;
+    
+}
+
+
+label{
+    font-size: 20px;
+}
+
+
+.new_class{
+    background-color: blueviolet;
+}

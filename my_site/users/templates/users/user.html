@@ -1,0 +1,19 @@
+{% extends 'blog/base.html' %}
+{% load static %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'users/users.css' %} ">
+{% endblock %}
+{% block content %}
+
+<form method="post" class="user_form">
+    {% csrf_token %}
+    {{ form.errors }}
+    <label>Логин</label>
+    {{ form.my_email }}
+    <label>Имя</label>
+    {{ form.username }}
+<input type="submit" value="Изменить" class="button_input_user">
+<a href="{% url 'password_change' %}" class="input_form">сменить пароль</a>
+</form>
+
+{% endblock %}

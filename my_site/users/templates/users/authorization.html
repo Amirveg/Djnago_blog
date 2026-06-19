@@ -1,0 +1,28 @@
+{% extends 'blog/base.html' %}
+{% load static %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'users/users.css' %} ">
+{% endblock %}
+{% block content %}
+<form action="" method="post" class="container">
+    {% csrf_token %}
+    <h1>Форма авторизации</h1>
+    <div class="div_input">
+    <P class="error_p">
+    {% for i in messages %}
+     {{ i }}
+     {% endfor %}
+     </P>
+     {{ form.user }}
+     </div>
+     {{ form.password }}
+    <input type="hidden" name="next" value="{{ request.GET.next }}">
+    <div>
+    <input type="submit" value="Войти" class="button_input">
+    <h4>Если нет аккаунта, вам необходимо<a href="{% url 'regist' %}" class="form_a">Зарегистрироваться</a></h4>
+    <h4><a href="{% url 'password_reset' %}">Забыли пароль</a></h4>
+    </div>
+
+</form>
+
+{% endblock %}

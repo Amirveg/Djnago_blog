@@ -1,0 +1,13 @@
+{% extends 'blog/base.html' %}
+{% block content %}
+<div class="post">
+<ul>
+<li class="post_li">Автор: {{ a.author }}</li>
+<li class="post_li">Дата публикации: {{ a.date_posted }}</li>
+<li class="post_li_title">{{ a.title }}</li>
+<li class="post_li">{{ a.name }}</li>
+</ul>
+</div>
+
+
+{% endblock %}

@@ -1,0 +1,80 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'blog/main.css' %} ">
+    {% block css %}
+    
+    {% endblock %}
+    <title>Document</title>
+</head>
+<body>
+<ul class="navbar">
+  <li><a href="{% url 'home' %}" class="navbar_a">Главная</a></li>
+  <li><a href="#" class="navbar_a">Контакты</a></li>
+  <li><a href="{% url 'about' %}" class="navbar_a">О нас</a></li>
+  {% if user.is_authenticated %}
+  <li><a href="{% url 'profile' user.username %}" class="navbar_regist">{{ user }}</a></li>
+  <li><a href="{% url 'logout' %}" class="navbar_regist">Выйти</a></li>
+  {% else %}
+  <li><a href="{% url 'regist' %}" class="navbar_regist">Регистрация</a></li>
+  <li><a href="{% url 'auth' %}" class="navbar_regist">Вход</a></li>
+  {% endif %}
+  
+</ul>
+
+{% block content %}
+
+{% for post in page_obj %}
+  <div class="post_div">
+    <ul class="for_ul">
+      <li class="for_li"><a class="author" href="#">{{ post.author }}</a></li>
+      <li class="for_li">{{ post.date_posted }}</li>
+    </ul>
+    <h1>{{ post.title }}</h1>
+    <div>
+    <p class="div_for_p">{{ post.name|truncatewords:60 }}</p>
+
+     </div>
+     <a class="button_post" href="{% url 'check' post.slug %}">Посмотреть</a>
+</div>
+{% endfor %}
+
+{% if volume > 4 %}
+  <div class="pagination">
+  <span class="pagination_span">
+  {{ page_obj.number }}-{{ page_obj.paginator.num_pages }}
+  </span>
+  {% if page_obj.has_previous %}
+  <a href="?page={{ page_obj.previous_page_number }}">Предыдущий</a>
+     {% else %}
+        <a href="#">Предыдущий</a>
+  {% endif %}
+  
+  {% if page_obj.has_next %}
+  <a href="?page={{ page_obj.next_page_number }}">Следующий</a>
+     {% else %}
+         <a href="#">Следующий</a>
+  {% endif %}
+</div>
+{% endif %}
+
+
+  <!-- Раздел -->
+     <div class="chapter">
+      <ul class="section">
+        <h2>Разделы</h2>
+        <li class="div_for_chapter"><a class="selector_for_a" href="{% url 'add' %}">Добавить пост</a></li>
+        <li class="div_for_chapter"><a class="selector_for_a" href="?date=date_posted">Старые записи</a></li>
+        <li class="div_for_chapter"><a class="selector_for_a" href="?date=-date_posted">Новые записи</a></li>
+        <li class="div_for_chapter"><a class="selector_for_a" {% if user.id %} href="?users={{ user.id }}"{% else %}href="#"{% endif %}>Мои записи</a></li>
+      </ul>
+     </div>
+<!-- конец раздела -->     
+
+
+{% endblock %}
+</body>
+</html>

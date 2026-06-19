@@ -1,0 +1,197 @@
+body{
+margin: 0;
+
+}
+
+
+
+.navbar{
+  margin: 0;
+  list-style-type: none;
+  background-color: #45494a;
+  overflow: hidden;
+}
+
+.navbar_a{
+  text-decoration: none;
+  float: left;
+  color: #f2f2f2;
+  padding: 14px 16px;
+  font-size: 17px;
+}
+
+.navbar a:hover{
+  background-color: black;
+  color: white;
+}
+
+
+.navbar_regist{
+  text-decoration: none;
+  float: right;
+  color: #f2f2f2;
+  padding: 14px 16px;
+  font-size: 17px;
+}
+
+
+/* содержимое сайта */
+
+
+
+
+.post_div{
+  float: left;
+  width: 50%;
+  height: 300px;
+  margin-left: 100px;
+  border:  solid #333;
+  padding: 5px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+
+}
+
+.for_li{
+  display: inline;
+  font-size: 20px;
+}
+
+.for_ul{
+  padding: 0;
+  margin-top: 10px;
+}
+
+.chapter{
+display: block;
+border: solid #333;
+width: 300px;
+position: fixed;
+left: 80%;
+font-size: 20px;
+top: 10%;
+}
+
+.chapter li{
+  list-style-type: none;
+  padding: 14px 16px;
+  margin: 14px 16px;
+}
+
+.div_for_chapter{
+  border: solid #333;
+  
+}
+
+.div_for_chapter:hover{
+  background-color: wheat;
+}
+
+.section{
+  padding: 0;
+}
+
+.section h2,h3{
+margin-left: 20px;
+}
+
+
+.selector_for_a{
+  text-decoration: none;
+  color: black;
+  display: block;
+  font-size: 20px;
+}
+
+.author{
+  text-decoration: none;
+  color: blue;
+  display: block;
+  font-size: 20px;
+}
+
+.author:hover{
+  text-decoration: underline;
+}
+
+
+
+
+.button_post{
+  float: right;
+  font-size: 30px;
+  text-decoration: none;
+  
+}
+
+
+
+.div_for_p{
+  height: 118px;
+  font-size: 20px;
+  overflow-wrap: break-word;
+  overflow: hidden;
+    
+}
+
+
+.form-control{
+  background-color: darkblue;
+}
+
+/* 
+пагинация */
+
+.pagination{
+  float: left;
+  width: 25%;
+  height: 100px;
+  margin-left: 40%;
+  margin-top: 1%;
+  font-size: 35px;
+}
+
+.pagination a{
+  text-decoration: none;
+}
+
+.pagination_span{
+  display: block;
+  margin-left: 30%;
+}
+
+
+/* Отображения поста */
+
+.post{
+  font-size: 30px;
+  width: 50%;
+  margin-left: 20%;
+  margin-top: 5%;
+
+}
+
+.post_li{
+  list-style-type: none;
+  margin: 2%;
+}
+
+.post_li_title{
+  font-size: 50px;
+  list-style-type: none;
+  margin: 5%;
+  text-align: center;
+}
+
+
+/* Форма авторизации */
+
+
+
+
+
+
+
+
+
+
